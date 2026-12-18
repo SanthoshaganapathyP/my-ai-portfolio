@@ -1,0 +1,138 @@
+REPOSITORY SUMMARY: my-ai-portfolio
+===================================
+
+Source: my-ai-portfolio-main (4).zip (25 files, about 2 MB unpacked)
+Note: The zip has no git history (no .git folder), so I can see what is in the
+repository today, but not who changed what or when.
+
+
+1. WHAT THIS REPOSITORY IS
+--------------------------
+A personal portfolio of work from a Generative AI course. It is split into
+four numbered folders, one per assignment. Several notebooks have Colab badges
+pointing to other GitHub accounts (shyamganeshdurairaj/genaai and
+Giri-2412/genaai), so some of this is probably course material copied from
+those repositories.
+
+Overall status: the repository is in an early, unfinished state. The code
+exists and looks solid, but the documentation is missing. Every README file is
+empty, apart from the root README, which holds only the title.
+
+
+2. FOLDER BY FOLDER
+-------------------
+
+1-prompt-templates/   (3 Word files, empty README)
+  - PROMPT TASK-1.docx: screenshots only, no typed text. It shows a prompt that
+    classifies lab feedback as Positive / Negative / Neutral. It compares a
+    plain prompt with a prompt that includes examples (few-shot), run in
+    ChatGPT and in Claude.
+  - PROMPT TASK -2.docx: screenshots only. It shows a prompt where the AI acts
+    as an electronics teacher and explains how a diode works to second-year ECE
+    students. The prompt sets length, bullet-point count and a rule to say when
+    it is unsure.
+  - PROMPT TASK-3.docx: screenshots only. It contains the "Global Link
+    Logistics & Trading" poster and the "From source to shelf" flyer.
+  Because these files are pictures, their text cannot be searched, and the
+  prompts are not written out anywhere as plain text.
+
+2-ai-coding/   (3 notebooks, empty README)
+  - sentiment_ananalysis.ipynb: uses the Hugging Face "transformers" library.
+    It classifies two sample reviews as positive or negative, then generates
+    text with GPT-2. The saved output includes model-download progress bars.
+  - text.ipynb: GPT-2 text generation with a fixed seed, completing the
+    sentence "the capital of india is".
+  - tokenizer.ipynb: uses tiktoken to compare how many tokens English, code
+    and Tamil text use.
+
+3-productivity/   (3 notebooks, empty README)
+  - email_genrator.ipynb: reads students.csv and writes a personal email for
+    each student. The remark depends on marks: 80 or more is "Excellent work",
+    60 or more is "Good progress", and anything lower asks the student to meet
+    for extra support.
+  - presentation_creation.ipynb: reads slides.csv and builds a PowerPoint file
+    with python-pptx.
+  - report_generator.ipynb: reads sales.csv, totals sales in INR by month and
+    region with pandas, and draws charts with matplotlib. I read only the
+    start of this one.
+
+4-ai-mini-project/   (the main project, empty README)
+  "Cricket Player Stats Analyst", a Streamlit web app (app.py, 753 lines).
+  How it works:
+    - Python (pandas) does all the numbers: filters, rankings and totals.
+    - The AI (Groq, model openai/gpt-oss-20b) does only two jobs. It turns a
+      plain-English question into a structured filter, and it writes short
+      comparison or match-preview text from numbers pandas already worked out.
+    - The prompts tell the AI never to use its own memory for statistics.
+    - A "grounding check" looks for numbers in the AI text that were not in the
+      data it was given, and warns if it finds any.
+  What the app shows: a data upload and preview, top-10 batting and bowling
+  leaderboards for T20, ODI and Test, a question box, a two-player comparison
+  with charts, and a match preview for two teams. The text downloads as .txt
+  files.
+  Safety and error handling: it checks for an empty file, missing columns and a
+  player who is not in the data. Players with fewer than 5 matches are left out
+  of rankings.
+  Supporting files:
+    - generate_data.py: makes an invented dataset (6 teams, 9 players each,
+      seed 42, 135 rows). No real cricketers are used. It also adds a few
+      edge-case rows, such as players with 3, 2 and 0 matches.
+    - test-log.md: a table of 12 planned tests (normal use, edge cases, bad
+      input, edited numbers, and a re-test after a prompt change).
+    - requirements.txt: streamlit, pandas, groq.
+    - .env.example and .gitignore: the API key is meant to go in .env or
+      .streamlit/secrets.toml, and both are ignored by git.
+
+
+3. WHAT IS WORKING WELL
+-----------------------
+  - The cricket app is carefully designed: the AI is kept away from the actual
+    statistics, and there is a check on the text it writes.
+  - There are no secrets in the repository. Only a placeholder key is included.
+  - The test plan covers normal use, edge cases and invalid input.
+
+
+4. PROBLEMS AND GAPS
+--------------------
+  1. All READMEs are empty. Nobody opening the repository can tell what it is
+     or how to run it.
+  2. The test log is not finished. Its "Actual (Pass/Fail)" column is empty for
+     all 12 tests. The file itself says to fill it in only after really
+     running each test.
+  3. The sample data file is missing. The app needs data/player_stats.csv, but
+     it is not in the repository. You must run "python generate_data.py" first.
+     Without it, ticking "Use sample data" shows an error.
+  4. The productivity notebooks need files that are not included:
+     students.csv, slides.csv and sales.csv. They will fail if run as they are.
+  5. The prompt-template documents contain only images, so the prompts and
+     results cannot be read, searched or copied as text.
+  6. Some file names contain typos: "sentiment_ananalysis", "email_genrator",
+     and "PROMPT TASK -2" has an extra space.
+  7. The sentiment notebook is large (about 214 KB) because it has saved
+     download progress output. Clearing the outputs would shrink it.
+  8. The Colab badges link to other people's repositories rather than this one.
+
+
+5. SUGGESTED NEXT STEPS
+-----------------------
+  1. Write a README for the root and for each folder (what it is, how to run
+     it, a screenshot for the app).
+  2. Run the 12 tests, fill in the test log, and note anything unexpected.
+  3. Add the missing data files, or add a short note on how to create them.
+  4. Add the text of each prompt, and your findings, as a README or text file
+     next to the Word documents.
+  5. Rename the misspelled files and clear the large notebook outputs.
+
+
+6. HOW TO RUN THE MAIN PROJECT
+------------------------------
+  cd 4-ai-mini-project
+  pip install -r requirements.txt
+  python generate_data.py
+  (create a .env file with GROQ_API_KEY=your key)
+  streamlit run app.py
+  Then tick "Use sample data" in the app.
+
+How much I read: I read the small files, the first 130 lines and the prompts
+of app.py in full, and went through the rest of app.py by its function names
+and layout. I read the first part of each notebook, not every cell.
